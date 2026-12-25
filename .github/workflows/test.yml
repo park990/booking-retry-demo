@@ -1,0 +1,13 @@
+name: tests
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: 시험 27건
+        run: python3 -m unittest -v
+      - name: 일부러 깨 보기
+        run: python3 mutation_check.py
